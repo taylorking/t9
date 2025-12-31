@@ -37,6 +37,11 @@ void t9_solve(const std::string &input, int idx, const TrieNode *root,
     return;
   }
   int number = input[idx] - 0x30;
+  if (number < 2 || number > 9) {
+    t9_solve(input, idx + 1, root, working, results);
+    return;
+  }
+
   int offset = number > 7 ? 1 : 0;
   int width = 3;
   if (number == 7 || number == 9) {
